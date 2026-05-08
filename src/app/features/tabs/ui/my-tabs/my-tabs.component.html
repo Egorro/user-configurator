@@ -1,0 +1,9 @@
+<p>my-tabs works!</p>
+<nav>
+  @for (tab of tabs(); track tab; let idx = $index) {
+    <a href="#" [class.selected]="current() === idx" (click)="selectTab($event, idx)">{{
+      tab.label()
+    }}</a>
+  }
+</nav>
+<ng-content></ng-content>

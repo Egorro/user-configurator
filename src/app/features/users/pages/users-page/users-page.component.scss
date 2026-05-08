@@ -1,0 +1,11 @@
+.users-page {
+  display: grid;
+  grid-template-columns: min-content auto;
+  gap: 20px;
+}
+
+.user-editor {
+  padding: 10px;
+  border: 1px solid black;
+  border-radius: 5px;
+}

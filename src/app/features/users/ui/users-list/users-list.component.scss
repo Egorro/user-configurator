@@ -1,0 +1,17 @@
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.user {
+  padding: 10px;
+  border: 1px solid black;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: ease 0.3s background-color;
+
+  &:hover {
+    background-color: #c2f0f1;
+  }
+}

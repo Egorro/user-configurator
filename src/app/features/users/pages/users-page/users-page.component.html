@@ -1,0 +1,28 @@
+<section class="users-page">
+  <app-users-list
+    [users]="users()"
+    (editUser)="editUser($event)"
+    [userCardTemplate]="userCard"
+  ></app-users-list>
+  @if (editableUser(); as user) {
+    <aside class="user-editor">
+      <h2>{{ user.name }}</h2>
+
+      <button (click)="closeEditor()">Отмена</button>
+    </aside>
+  }
+</section>
+
+<ng-template #userCard let-user let-edit="edit">
+  <article class="user-card">
+      <h2>Замена{{ user.name }}</h2>
+
+      <p>{{ user.email }}</p>
+      <p>{{ user.role }}</p>
+
+      <button type="button" (click)="edit(user)">
+        Редактировать
+      </button>
+    </article>
+</ng-template>
+
