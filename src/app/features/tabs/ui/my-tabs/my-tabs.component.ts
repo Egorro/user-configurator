@@ -2,22 +2,25 @@ import {
   AfterContentInit,
   ChangeDetectionStrategy,
   Component,
+  computed,
   contentChildren,
   effect,
   signal,
 } from '@angular/core';
-import { MyTabComponent } from '../my-tab/my-tab.component';
+import { MyTabDirective } from '../my-tab.directive';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-my-tabs',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './my-tabs.component.html',
   styleUrl: './my-tabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MyTabsComponent implements AfterContentInit {
-  readonly tabs = contentChildren(MyTabComponent);
-  readonly current = signal(0);
+  readonly tabs = contentChildren(MyTabDirective);
+  readonly currentTabIndex = signal(0);
+  readonly currenTabTemplate = computed(() => this.tabs()[this.currentTabIndex()]?.template);
 
   constructor() {
     effect(() => {
@@ -35,10 +38,6 @@ export class MyTabsComponent implements AfterContentInit {
   }
 
   private activateTab(index: number) {
-    this.current.set(index);
-
-    this.tabs().forEach((tab, i) => {
-      tab.active.set(i === index);
-    });
+    this.currentTabIndex.set(index);
   }
 }

@@ -10,5 +10,4 @@ import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core
 export class MyTabComponent {
   readonly label = input.required<string>();
   readonly active = signal(false);
-
 }
