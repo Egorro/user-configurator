@@ -1,4 +1,13 @@
+:host {
+  height: calc(100dvh - 34px);
+  display: flex;
+  flex-direction: column;
+}
+
 .users-list {
+  height: 100%;
+  flex: 1;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 5px;
