@@ -1,0 +1,18 @@
+<fieldset>
+  <label for="userName">Name</label>
+  <input
+    type="text"
+    id="userName"
+    [formControl]="nameForm.controls.firstName"
+    (blur)="markAsTouched()"
+  />
+</fieldset>
+<fieldset>
+  <label for="userSecondName">Second name</label>
+  <input
+    type="text"
+    id="userSecondName"
+    [formControl]="nameForm.controls.secondName"
+    (blur)="markAsTouched()"
+  />
+</fieldset>

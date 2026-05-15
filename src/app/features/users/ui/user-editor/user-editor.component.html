@@ -1,0 +1,25 @@
+<aside class="user-editor">
+  <h2>{{ user().name }}</h2>
+
+  <form [formGroup]="userForm">
+    <app-user-name-control formControlName="userName"></app-user-name-control>
+    <fieldset>
+      <label for="userAge">Age</label>
+      <input type="number" id="userAge" formControlName="age" />
+    </fieldset>
+    <fieldset>
+      <label for="userEmail">Email</label>
+      <input type="email" id="userEmail" formControlName="email" />
+    </fieldset>
+    <fieldset>
+      <label for="userRoleControl">Role</label>
+      <select name="userRole" id="userRoleControl" formControlName="role">
+        <option value="admin">Admin</option>
+        <option value="manager">Manager</option>
+        <option value="user">User</option>
+      </select>
+    </fieldset>
+  </form>
+  <button (click)="close.emit()">Отмена</button>
+  <button (click)="save()">Сохранить</button>
+</aside>

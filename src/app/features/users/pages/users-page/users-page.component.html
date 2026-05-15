@@ -5,24 +5,17 @@
     [userCardTemplate]="userCard"
   ></app-users-list>
   @if (editableUser(); as user) {
-    <aside class="user-editor">
-      <h2>{{ user.name }}</h2>
-
-      <button (click)="closeEditor()">Отмена</button>
-    </aside>
+    <app-user-editor [user]="user" (close)="closeEditor()"></app-user-editor>
   }
 </section>
 
 <ng-template #userCard let-user let-edit="edit">
   <article class="user-card">
-      <h2>Замена{{ user.name }}</h2>
+    <h2>{{ user.name }}</h2>
 
-      <p>{{ user.email }}</p>
-      <p>{{ user.role }}</p>
+    <p>{{ user.email }}</p>
+    <p>{{ user.role }}</p>
 
-      <button type="button" (click)="edit(user)">
-        Редактировать
-      </button>
-    </article>
+    <button type="button" (click)="edit(user)">Редактировать</button>
+  </article>
 </ng-template>
-
