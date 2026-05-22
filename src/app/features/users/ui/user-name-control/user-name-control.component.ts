@@ -64,7 +64,7 @@ export class UserNameControlComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {
+  setDisabledState(isDisabled: boolean): void {
     if (isDisabled) {
       this.nameForm.disable({ emitEvent: false });
     } else {
